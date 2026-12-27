@@ -26,7 +26,7 @@ function walk(value, visitor, seen = new Set()) {
 }
 
 function extractNextData(html) {
-    const match = html.match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/);
+    const match = html.match(/<script\b[^>]*\sid\s*=\s*["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/);
     if (!match) throw new Error('No se encontró la data interna de FotMob');
     return JSON.parse(match[1]);
 }
