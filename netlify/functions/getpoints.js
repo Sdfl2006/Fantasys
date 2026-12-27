@@ -90,7 +90,7 @@ exports.handler = async function(event, context) {
         const response = await fetch(`https://www.fotmob.com/es/leagues/${league.id}/fixtures/${league.slug}?group=by-date`, { headers });
         if (!response.ok) return null;
         const html = await response.text();
-        const dataMatch = html.match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/);
+        const dataMatch = html.match(/<script\b[^>]*\sid\s*=\s*["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/);
         if (!dataMatch) return null;
         const data = JSON.parse(dataMatch[1]);
         return extractLeagueMatches(data).find(match => {
@@ -247,7 +247,7 @@ exports.handler = async function(event, context) {
 
         if (!response.ok) throw new Error("Error al contactar a FotMob");
         const html = await response.text();
-        const match = html.match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/);
+        const match = html.match(/<script\b[^>]*\sid\s*=\s*["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/);
         if (!match) throw new Error("No se encontró la data interna");
 
         const nextData = JSON.parse(match[1]);
@@ -283,7 +283,7 @@ exports.handler = async function(event, context) {
                 const teamRes = await fetch(`https://www.fotmob.com/es/teams/${currentTeamId}/fixtures/${teamSlug}`, { headers });
                 if (teamRes.ok) {
                     const teamHtml = await teamRes.text();
-                    const teamPageMatch = teamHtml.match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/);
+                    const teamPageMatch = teamHtml.match(/<script\b[^>]*\sid\s*=\s*["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/);
                     if (!teamPageMatch) throw new Error("No se encontró la data de fixtures del equipo");
                     const teamPageData = JSON.parse(teamPageMatch[1]);
                     const teamData = teamPageData.props?.pageProps?.fallback?.[`team-${currentTeamId}`];
